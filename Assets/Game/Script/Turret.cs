@@ -34,7 +34,9 @@ public class Turret : MonoBehaviour
   private void Update()
   {
     FindTarget();
-    if (target != null) return;
+    
+    
+    if (target == null) return;
 
     Aim();
     

@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-
+    [SerializeField] private UIManager uiManager;
     [Header("Économie")]
     [SerializeField] public int money = 150;
     
@@ -66,6 +66,7 @@ public class GameManager : MonoBehaviour
         
         _isGameOver = true;
         Time.timeScale = 0;
+        uiManager.ShowEndScreen(victory);
     }
 
     public void ToggleSpeed()
