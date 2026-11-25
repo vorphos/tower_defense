@@ -7,7 +7,7 @@ public class BuilManager : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private UIManager uiManager;
 
-    private GameObject _selectedTurret;
+    private TurretData _selectedTurret;
     private TurretSupport _hoveredSupport;
     
     private void Update()
@@ -45,11 +45,10 @@ public class BuilManager : MonoBehaviour
             _hoveredSupport.Hover();
         }
     }
-    public void SelectTurret(GameObject prefab)
+    public void SelectTurret(TurretData data)
     {
-        _selectedTurret = prefab;
-        Turret turret = prefab.GetComponent<Turret>();
-        uiManager.ShowMessage(turret.GetName() + " sélectionnée (" + turret.GetCost() + " $)");
+        _selectedTurret = data;
+        uiManager.ShowMessage(data.GetTurretName() + " sélectionnée (" +  data.GetCost() + " $)");
     }
     private void Build(TurretSupport support)
     {
@@ -63,8 +62,7 @@ public class BuilManager : MonoBehaviour
             uiManager.ShowMessage("Il y a déjà une tourelle ici !");
             return;
         }
-        Turret turret = _selectedTurret.GetComponent<Turret>();
-        if (gameManager.Spend(turret.GetCost()) == false)
+        if (gameManager.Spend(_selectedTurret.GetCost()) == false)
         {
             uiManager.ShowMessage("Pas assez d'argent !");
             return;

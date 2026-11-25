@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8507514578584445481}
   - component: {fileID: 1070761219567169805}
   m_Layer: 0
-  m_Name: EnemyStrong
+  m_Name: Ennemi_Tank
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

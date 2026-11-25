@@ -37,9 +37,11 @@ public class TurretSupport : MonoBehaviour
         _rend.material.color = baseColor;
     }
     
-    public void BuildTurret(GameObject turretPrefab)
+    public void BuildTurret(TurretData data)
     {
         Vector3 position = transform.position + Vector3.up * (transform.localScale.y / 2f);
-        _turret = Instantiate(turretPrefab, position, Quaternion.identity);
+        _turret = Instantiate(data.GetPrefab(), position, Quaternion.identity);
+        // Comme pour l'ennemi : le prefab reçoit ses données juste après sa création
+        _turret.GetComponent<Turret>().Init(data);
     }
 }

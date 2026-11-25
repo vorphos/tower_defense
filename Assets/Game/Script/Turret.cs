@@ -3,36 +3,25 @@ using UnityEngine;
 
 public class Turret : MonoBehaviour
 {
-  [Header("Boutique")]
-  [SerializeField] private string turretName = "Tourelle";
-  [SerializeField] private int cost = 10;
-  
-  [Header("Tir")]
-  [SerializeField] private float range = 5f;
-  [SerializeField] private float fireRate = 2f;
-  [SerializeField] private int damage = 2;
-  [SerializeField] private GameObject projectilPrefab;
   
   [Header("Rotation")]
   [SerializeField] private Transform head;
   [SerializeField] private float turnSpeed = 8f;
   [SerializeField] private float angleOffset = 0f;
-
+  
+  private TurretData data;
   private Enemy target;
   private float fireCountdown = 0f;
   
-  public string GetName()
+  public void Init(TurretData newData)
   {
-    return turretName;
-  }
-  
-  public int GetCost()
-  {
-    return cost;
+    data = newData;
   }
 
   private void Update()
   {
+    if (data == null)return;
+    
     FindTarget();
     
     
@@ -44,7 +33,7 @@ public class Turret : MonoBehaviour
     if (fireCountdown <= 0f)
     {
       Shoot();
-      fireCountdown = 1f / fireRate;
+      fireCountdown = 1f / data.GetFireRate();
     }
 
   }
@@ -53,7 +42,7 @@ public class Turret : MonoBehaviour
   {
     target = null;
     
-    Collider[] colliders = Physics.OverlapSphere(head.position, range);
+    Collider[] colliders = Physics.OverlapSphere(head.position, data.GetRange());
 
     foreach (Collider col in colliders)
     {
@@ -80,9 +69,9 @@ public class Turret : MonoBehaviour
 
   private void Shoot()
   {
-    if (projectilPrefab == null)
+    if (data.GetProjectilePrefab() == null)
     {
-      target.TakeDamage(damage);
+      target.TakeDamage(data.GetDamage());
       return;
     }
 
@@ -92,15 +81,17 @@ public class Turret : MonoBehaviour
       start = head.position;
     }  
     
-    GameObject bullet = Instantiate(projectilPrefab, start, Quaternion.identity);
+    GameObject bullet = Instantiate(data.GetProjectilePrefab(), start, Quaternion.identity);
     Projectile projectile = bullet.GetComponent<Projectile>();
-    projectile.Init(target, damage);
+    projectile.Init(target, data.GetDamage());
   }
 
   private void OnDrawGizmosSelected()
   {
+    if (data == null) return;
+    
     Gizmos.color = Color.red;
-    Gizmos.DrawWireSphere(head.position, range);
-  }
+    Gizmos.DrawWireSphere(transform.position, data.GetRange());
   
+  }
 }

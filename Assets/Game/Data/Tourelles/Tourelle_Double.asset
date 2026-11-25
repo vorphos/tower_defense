@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffc8e0cb02f5c804c987b472218e7215, type: 3}
+  m_Name: Tourelle_Double
+  m_EditorClassIdentifier: Assembly-CSharp::TurretData
+  turretName: Tourelle
+  cost: 50
+  buttonColor: {r: 0.2509804, g: 0.34901962, b: 0.7019608, a: 1}
+  prefab: {fileID: 6600623658154420595, guid: 374c6ba29fb69ea4b9065368a821b03d, type: 3}
+  range: 6
+  fireRate: 3
+  damage: 1
+  projectilePrefab: {fileID: 619497487920752387, guid: c0d623291e8ee0f408a6043c4e0c5904, type: 3}

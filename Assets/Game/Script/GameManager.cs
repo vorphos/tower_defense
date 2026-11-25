@@ -5,17 +5,23 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private UIManager uiManager;
-    [Header("Économie")]
-    [SerializeField] public int money = 150;
+   [SerializeField] private LevelData levelData;
+  
+   private int money;
+   private int lives;
     
-    [Header("Vies")]
-    [SerializeField] public int lives = 20;
-    
-    private bool _isGameOver = false;
+   private bool _isGameOver = false;
 
     private void Awake()
     {
         Time.timeScale = 1;
+        // On copie les valeurs de départ : l'asset, lui, ne change jamais
+        money = levelData.GetStartMoney();
+        lives = levelData.GetStartLives();
+    }
+    public LevelData GetLevel()
+    {
+        return levelData;
     }
 
     public int GetMoney()
