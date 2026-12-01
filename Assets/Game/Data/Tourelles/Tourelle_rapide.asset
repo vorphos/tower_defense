@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffc8e0cb02f5c804c987b472218e7215, type: 3}
   m_Name: Tourelle_rapide
   m_EditorClassIdentifier: Assembly-CSharp::TurretData
-  turretName: Tourelle
+  turretName: Tourelle rapide
   cost: 90
   buttonColor: {r: 0.2, g: 0.4509804, b: 0.7490196, a: 0.90588236}
-  prefab: {fileID: 2507857462180137906, guid: 4b4461f01395c5e44a0db5e4e2876a1a, type: 3}
+  prefab: {fileID: 7419566685112377382, guid: d1150f4a1374bd942bb64223df519a41, type: 3}
   range: 6
   fireRate: 4
   damage: 2
