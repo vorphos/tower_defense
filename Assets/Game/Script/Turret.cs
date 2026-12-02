@@ -1,9 +1,8 @@
 using System;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class Turret : MonoBehaviour
 {
-  
   [Header("Rotation")]
   [SerializeField] private Transform head;
   [SerializeField] private float turnSpeed = 8f;
@@ -12,7 +11,15 @@ public class Turret : MonoBehaviour
   private TurretData data;
   private Enemy target;
   private float fireCountdown = 0f;
+  private Enemy _waypointsIndex;
+  private Waypoints _waypoints;
+  private float _distanceTravelled = 0f;
   
+  public float GetDistanceTravelled()
+  {
+    return _distanceTravelled;
+  }
+ 
   public void Init(TurretData newData)
   {
     data = newData;
@@ -37,23 +44,23 @@ public class Turret : MonoBehaviour
     }
 
   }
-
+  
   private void FindTarget()
   {
     target = null;
-    
+    float bestDistance = -1f;
     Collider[] colliders = Physics.OverlapSphere(head.position, data.GetRange());
 
     foreach (Collider col in colliders)
     {
       Enemy enemy = col.GetComponent<Enemy>();
-      if (enemy != null)
+      if (enemy != null && GetDistanceTravelled() < bestDistance)
       {
         target = enemy;
         return;
       }  
     }
-  }
+  } 
 
   private void Aim()
   {

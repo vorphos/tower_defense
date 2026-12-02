@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Vague_2
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   groups:
-  - enemy: {fileID: 11400000, guid: 3e13d25adf60291428e2ef04abda2662, type: 2}
+  - enemy: {fileID: 11400000, guid: f0d5e52c0dc5766439e03f76b8b23dc8, type: 2}
     count: 10
     spawnInterval: 0.9
